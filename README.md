@@ -1,10 +1,10 @@
-# Castles of the World — 9,902 castles, fortresses & palaces
+# Castles of the World — 9,911 castles, fortresses & palaces
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21322359.svg)](https://doi.org/10.5281/zenodo.21322359)
 
-A curated, hand-checked dataset of the world's **9,902 great castles, fortresses, palaces and ruins across 164 countries** — every landmark verified to have exact coordinates, a real Wikimedia Commons photo and a Wikipedia article (English where it exists, else the native edition).
+A curated, hand-checked dataset of the world's **9,911 great castles, fortresses, palaces and ruins across 164 countries** — every landmark verified to have exact coordinates, a real Wikimedia Commons photo and a Wikipedia article (English where it exists, else the native edition).
 
-This is the exact dataset behind **[Castlemap](https://thecastlemap.com)**, a free interactive night-map of all 9,902 landmarks.
+This is the exact dataset behind **[CastleMap](https://thecastlemap.com)**, a free interactive night-map of all 9,911 landmarks.
 
 - 🗺️ Interactive map: https://thecastlemap.com
 - 📄 Dataset page & downloads: https://thecastlemap.com/data/
@@ -15,7 +15,7 @@ This is the exact dataset behind **[Castlemap](https://thecastlemap.com)**, a fr
 
 | File | Format | Contents |
 |---|---|---|
-| `castles.geojson` | GeoJSON FeatureCollection | 9,902 Point features with all properties |
+| `castles.geojson` | GeoJSON FeatureCollection | 9,911 Point features with all properties |
 | `castles.csv` | CSV (UTF-8, header row) | Same records, flat |
 
 ## Fields
@@ -27,22 +27,22 @@ This is the exact dataset behind **[Castlemap](https://thecastlemap.com)**, a fr
 | `category` | `castle` \| `fortress` \| `palace` \| `ruin` |
 | `country`, `iso` | Country name and ISO 3166-1 alpha-2 code. England, Scotland, Wales and Northern Ireland are counted as countries and carry ISO 3166-2 codes (`GB-ENG`, `GB-SCT`, `GB-WLS`, `GB-NIR`); one record, HM Fort Roughs under Sealand, has no code |
 | `lat`, `lon` | WGS84 coordinates (verified) |
-| `year`, `century` | Founding year (negative = BC) and century, where documented (7,886 of 9,902 carry a year) |
+| `year`, `century` | Founding year (negative = BC) and century, where documented (7,893 of 9,911 carry a year) |
 | `year_approx` | Whether that year is an approximation rather than a documented date — `1`/`0` in the CSV, `true`/`false` in the GeoJSON. True for 3,370 records |
 | `wikipedia` | Wikipedia article URL (English where it exists, else the native edition) |
 | `image` | Wikimedia Commons photo URL |
 | `image_by` | Photographer, as credited on Commons — most of these licences require you to name them if you reuse the picture |
 | `image_licence` | The photo's licence (e.g. `CC BY-SA 4.0`, `Public domain`). Applies to the photograph only, never to this dataset |
-| `sitelinks` | Number of Wikimedia sitelinks of the landmark's Wikidata item: its Wikipedia language editions and sister projects such as Commons. Read on 10 November 2026 for every record |
-| `pageviews` | Wikipedia pageviews by people (not crawlers) over 60 days, summed across the landmark's language editions (the 25 largest where it has more). In this release the 60 days are the same for every record: 11 September to 9 November 2026 |
-| `fame_rank` | Global fame rank 1…9902 — a blend of Wikipedia language coverage (`sitelinks`) and readership (`pageviews`). Rank 1 = the Great Wall of China. [Methodology](https://thecastlemap.com/castles/ranked/) |
+| `sitelinks` | Number of Wikimedia sitelinks of the landmark's Wikidata item: its Wikipedia language editions and sister projects such as Commons. Read on 10 November 2026 for the records of v2.4.0 and on 14 December 2026 for the nine added in v2.5.0 |
+| `pageviews` | Wikipedia pageviews by people (not crawlers) over 60 days, summed across the landmark's language editions (the 25 largest where it has more). In this release the 60 days are the same for every record: 15 October to 13 December 2026 |
+| `fame_rank` | Global fame rank 1…9911 — a blend of Wikipedia language coverage (`sitelinks`) and readership (`pageviews`). Rank 1 = the Great Wall of China. [Methodology](https://thecastlemap.com/castles/ranked/) |
 | `url` | The landmark's page on thecastlemap.com |
 
 `image_by` and `image_licence` were added on 2026-08-08 and, since v2.2.0, are present for every record (6,993 of 7,738 in v2.1.0). CSV columns are appended, never reordered: the column order is a contract with everyone who has already cited the file.
 
 ## Provenance & method
 
-Curated from **[Wikidata](https://www.wikidata.org)** (CC0). Candidates are filtered to significant, well-documented sites: exact coordinates required, a real Commons photo required, an English Wikipedia article required; categories normalized; countries normalized; duplicates and phantom entries removed by hand. The dataset refreshes from Wikidata — spot an error or a missing castle? Improve its Wikidata entry and it flows into the next release.
+Curated from **[Wikidata](https://www.wikidata.org)** (CC0). Candidates are filtered to significant, well-documented sites: exact coordinates required, a real Commons photo required, a Wikipedia article required (English where it exists, else the native edition); categories normalized; countries normalized; duplicates and phantom entries removed by hand. The dataset refreshes from Wikidata — spot an error or a missing castle? Improve its Wikidata entry and it flows into the next release.
 
 ## Mirrors & citation
 
@@ -52,6 +52,8 @@ Curated from **[Wikidata](https://www.wikidata.org)** (CC0). Candidates are filt
 - **Citable DOI (Zenodo): [10.5281/zenodo.21322359](https://doi.org/10.5281/zenodo.21322359)**
 
 ## Releases
+
+- **v2.5.0** (2026-12-14) — **9,902 → 9,911 landmarks**, still 164 countries (9 added, none removed, 9,902 kept); no schema change, the same 18 columns in the same order as v2.0.0. **Nine landmarks in Romania, at a reader's suggestion**: in Craiova the Jean Mihail Palace and Casa Băniei, the Știrbei Palace at Buftea, Iulia Hasdeu Castle at Câmpina, the Brukenthal Summer Palace at Avrig, Csernovics Castle at Macea, Ruginoasa Palace, Ghika Castle at Dofteana and the Cantacuzino-Deleanu Manor at Deleni. All nine are palaces by this dataset's categories (three of them are named castles and are houses that were never fortified), and Romania goes from 125 to 134. Two of them have no coordinate on Wikidata and are placed at the centre of their building on OpenStreetMap; every founding year agrees with the landmark's own Wikipedia lead, and two of the nine carry none. **`pageviews` and `fame_rank` were measured again for every record, on one day**: the 60 days are 15 October to 13 December 2026 for all of them. Of the 9,902 records kept, `pageviews` differs on 9,872 and `fame_rank` on 9,849. The first ten are the Great Wall of China, Machu Picchu, the Palace of Versailles, the Forbidden City, Neuschwanstein Castle, the Alhambra, the Acropolis of Athens, the Kremlin, the Tower of London and Buckingham Palace; Shuri Castle goes from 104th to 76th. `sitelinks` was not read again for the records kept. **The records kept are otherwise as they were**, but for one photograph: Fuerte Casamata's was deleted on Wikimedia Commons and is replaced by one of the fort as it stands (`image`, `image_by`, `image_licence`). Category counts: 3,335 castles · 1,667 fortresses · 2,391 palaces · 2,518 ruins. 7,893 records carry a founding year, 3,370 of them flagged approximate. Largest countries: France 954, Germany 927, Spain 646, Italy 624, Poland 455, England 397. **The map was renamed CastleMap** the same day (Castle Map from October 2026, Castlemap before); this dataset keeps its own name, Castles of the World. ⚠ The doubled `image_by` strings reported under v2.2.0 stand at 54 (51 of them `Unknown authorUnknown author`); read those as *no credit*, the licence column is right.
 
 - **v2.4.0** (2026-11-10) — **9,040 → 9,902 landmarks, 155 → 164 countries** (862 added, none removed, 9,040 kept); no schema change, the same 18 columns in the same order as v2.0.0. **Growth, two intakes on the live atlas**, each written up in its [changelog](https://thecastlemap.com/changelog/). On 8 November, 89 landmarks: 33 of heritage the map had not shown (the Maya and Zapotec palace cities Palenque, Uxmal, Tulum and Mitla, Great Zimbabwe, Ambohimanga, Loropéni, Nan Madol, Nisa, Herodium, four brochs of Scotland), 55 European landmarks below the bar of five Wikipedia editions, and one a reader wrote about. On 10 November, 773 after a check of the whole selection for what was missing: 636 across Europe that few Wikipedias cover, each read at least as much as a quarter of its own country's landmarks already on the map and each judged on its photograph; 69 famous palaces and fortresses that Wikidata files as a museum, a seat of government or a monument and not as a palace (Palazzo Pitti, Wilanów Palace, the Alcázar of Toledo, La Moneda, Rashtrapati Bhavan); 29 great houses of England and Scotland of palace scale (Chatsworth, Hatfield, Burghley, Longleat); 29 outside Europe; five Dutch castles, Twickel and Warmelo at the word of a reader; the Petit Trianon; and four landmarks that readers had asked for, in Bolivia, Kazakhstan and Kyrgyzstan. Germany gains 213, France 167, Austria 77, Italy 69, Poland 58, Spain 40, England 37. Nine countries are new: Burkina Faso, Cameroon, Ecuador, the Federated States of Micronesia, The Gambia, Kazakhstan, Kyrgyzstan, Turkmenistan and Zimbabwe. **`pageviews`, `sitelinks` and `fame_rank` were measured again for every record, on one day.** A check of the ranking found its arithmetic right and its readership figures wrong in five ways: they came from twelve different 60-day windows (6,780 records still carried the count of early August, a record added in autumn the 60 days before its own arrival); the August count had read only the first 25 language editions of a landmark in alphabetical order, which left the 424 most translated landmarks without their Japanese, Polish, Russian, Ukrainian, Vietnamese or Chinese readers (the Kremlin stood at 68,810 and has 156,810; Mir Castle at 3,241 and has 14,210); a landmark could be counted twice when Wikipedia was slow to answer; a sitelink that is only a redirect to a town counted the town's readers (the Palazzo dei Conservatori stood at 19,572 and has 4,262 of its own); and the newest day was missing wherever Wikipedia's API still held an answer from before that day was published. All five are repaired in the script, and every record now carries the same 60 days, 11 September to 9 November 2026. A fixed random sample of 320 figures was set against Wikimedia's own statistics service: 319 identical, one two views apart. Of the 9,040 records kept, `pageviews` differs on 9,012, `sitelinks` on 545 and `fame_rank` on 9,018. The first ten are now the Great Wall of China, Machu Picchu, the Palace of Versailles, the Forbidden City, the Alhambra, Neuschwanstein Castle, the Acropolis of Athens, the Kremlin (16th before), Buckingham Palace and the Tower of London; Mycenae, 4th in v2.3.0 on a figure nearly four times too high, is 12th, and Himeji Castle goes from 34th to 17th. This is a correction of the counts, not a change of method. **The records kept are otherwise as they were**: no category, name, founding year or country changed. 79 photographs were replaced by a better one of the same landmark (`image`, with its `image_by` and `image_licence`), two pins moved onto the landmark (Ranthambore Fort, Grižane Castle), and two `wikipedia` links moved to another edition after the English articles were deleted. Category counts: 3,335 castles · 1,667 fortresses · 2,382 palaces · 2,518 ruins. 7,886 records carry a founding year, 3,370 of them flagged approximate. Largest countries: France 954, Germany 927, Spain 646, Italy 624, Poland 455, England 397. ⚠ The doubled `image_by` strings reported under v2.2.0 stand at 54 (51 of them `Unknown authorUnknown author`); read those as *no credit*, the licence column is right.
 
@@ -70,6 +72,6 @@ Curated from **[Wikidata](https://www.wikidata.org)** (CC0). Candidates are filt
 
 ## License
 
-**Facts/data: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)** — public domain dedication; use for anything, no permission needed. Attribution to [Castlemap](https://thecastlemap.com) is appreciated but not required.
+**Facts/data: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)** — public domain dedication; use for anything, no permission needed. Attribution to [CastleMap](https://thecastlemap.com) is appreciated but not required.
 
 Photos and Wikipedia texts referenced by URL are **not** part of this dataset and remain under their own licenses (see each Commons/Wikipedia page).
