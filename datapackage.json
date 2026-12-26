@@ -1,0 +1,201 @@
+{
+  "name": "castles-of-the-world",
+  "title": "Castles of the World",
+  "version": "2.5.0",
+  "created": "2026-12-14",
+  "description": "Castles, fortresses, palaces and ruins of the world: 9,911 landmarks in 164 countries, each with its Wikidata ID, coordinates, category, founding year where documented, a photograph on Wikimedia Commons with its credit and licence, and a fame rank. The dataset behind CastleMap (thecastlemap.com).",
+  "homepage": "https://thecastlemap.com/data/",
+  "id": "https://doi.org/10.5281/zenodo.21322359",
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero v1.0 Universal",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Mr. Flightmussy",
+      "role": "author",
+      "path": "https://studioflightmussy.com"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wikidata",
+      "path": "https://www.wikidata.org/"
+    },
+    {
+      "title": "Wikipedia (readership counts and the article each record links; no text)",
+      "path": "https://www.wikipedia.org/"
+    },
+    {
+      "title": "Wikimedia Commons (photographs, linked and not bundled)",
+      "path": "https://commons.wikimedia.org/"
+    }
+  ],
+  "keywords": [
+    "castles",
+    "fortresses",
+    "palaces",
+    "ruins",
+    "cultural heritage",
+    "history",
+    "geospatial",
+    "Wikidata"
+  ],
+  "resources": [
+    {
+      "name": "castles",
+      "path": "castles.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 3259894,
+      "hash": "sha256:0cdcef08ceabf360bcc9b09b59a4e3e23f6de42e9ba56da24bd7c805d584abb9",
+      "description": "One row per landmark (9,911 rows).",
+      "schema": {
+        "fields": [
+          {
+            "name": "qid",
+            "type": "string",
+            "description": "Wikidata item ID of the landmark, for example Q2946: the key that joins this file to Wikidata and the wider linked data web.",
+            "constraints": {
+              "required": true,
+              "unique": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "English name of the landmark.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Kind of landmark.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "castle",
+                "fortress",
+                "palace",
+                "ruin"
+              ]
+            }
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country by physical location. England, Scotland, Wales and Northern Ireland are counted as countries.",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "iso",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 code of the country; ISO 3166-2 codes (GB-ENG, GB-SCT, GB-WLS, GB-NIR) for the four countries of the United Kingdom. One record, HM Fort Roughs under Sealand, has no code."
+          },
+          {
+            "name": "lat",
+            "type": "number",
+            "description": "Latitude, WGS84, decimal degrees.",
+            "constraints": {
+              "required": true,
+              "minimum": -90,
+              "maximum": 90
+            }
+          },
+          {
+            "name": "lon",
+            "type": "number",
+            "description": "Longitude, WGS84, decimal degrees.",
+            "constraints": {
+              "required": true,
+              "minimum": -180,
+              "maximum": 180
+            }
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Founding year where documented; negative values are years BC. Present on 7,893 of 9,911 records."
+          },
+          {
+            "name": "year_approx",
+            "type": "integer",
+            "description": "1 when the founding year is an approximation and not a documented date, else 0 (true and false in the GeoJSON). 1 on 3,370 records."
+          },
+          {
+            "name": "century",
+            "type": "string",
+            "description": "Founding century in words, for example \"13th century\" or \"7th century BC\"."
+          },
+          {
+            "name": "wikipedia",
+            "type": "string",
+            "description": "URL of the Wikipedia article: English where it exists, else the native edition.",
+            "format": "uri"
+          },
+          {
+            "name": "image",
+            "type": "string",
+            "description": "URL of the photograph on Wikimedia Commons.",
+            "format": "uri"
+          },
+          {
+            "name": "sitelinks",
+            "type": "integer",
+            "description": "Number of Wikimedia sitelinks of the Wikidata item: its Wikipedia language editions and sister projects such as Commons."
+          },
+          {
+            "name": "pageviews",
+            "type": "integer",
+            "description": "Wikipedia pageviews by people (not crawlers) over 60 days, summed across the language editions of the landmark (the 25 largest where it has more). In v2.5.0 the 60 days are 15 October to 13 December 2026 for every record."
+          },
+          {
+            "name": "fame_rank",
+            "type": "integer",
+            "description": "Global fame rank, 1 to 9911: a blend of Wikipedia language coverage (sitelinks) and readership (pageviews). Rank 1 is the Great Wall of China.",
+            "constraints": {
+              "required": true,
+              "unique": true,
+              "minimum": 1
+            }
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "The page of the landmark on thecastlemap.com.",
+            "format": "uri"
+          },
+          {
+            "name": "image_by",
+            "type": "string",
+            "description": "Photographer as credited on Commons. Most of these licences require the name when the picture is reused."
+          },
+          {
+            "name": "image_licence",
+            "type": "string",
+            "description": "Licence of the photograph, for example CC BY-SA 4.0 or Public domain. It applies to the photograph only, never to this dataset."
+          }
+        ],
+        "primaryKey": "qid"
+      }
+    },
+    {
+      "name": "castles-geojson",
+      "path": "castles.geojson",
+      "format": "geojson",
+      "mediatype": "application/geo+json",
+      "encoding": "utf-8",
+      "bytes": 5883578,
+      "hash": "sha256:e8acf943b08266cfdf93f66136fa4caf3b93c9379396da85c9a826c3137ea2dc",
+      "description": "The same 9,911 records as a GeoJSON FeatureCollection of Point features (WGS84), with the same properties as the CSV columns; year_approx is true or false here."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it with the DOI below. The DOI always resolves to the newest version."
+type: dataset
+title: "Castles of the World"
+abstract: "Castles, fortresses, palaces and ruins of the world: 9,911 landmarks in 164 countries, each with its Wikidata ID, coordinates, category, founding year where documented, a photograph on Wikimedia Commons with its credit and licence, and a fame rank. The dataset behind CastleMap (thecastlemap.com). Curated from Wikidata."
+authors:
+  - name: "Mr. Flightmussy"
+    website: "https://studioflightmussy.com"
+version: "2.5.0"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.21322359"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21322359"
+    description: "All versions (resolves to the newest)"
+  - type: doi
+    value: "10.5281/zenodo.25202712"
+    description: "Version 2.5.0, the snapshot of 14 December 2026"
+url: "https://thecastlemap.com/data/"
+repository: "https://github.com/Flightmussy/castlemap-dataset"
+license: "CC0-1.0"
+keywords:
+  - "castles"
+  - "fortresses"
+  - "palaces"
+  - "ruins"
+  - "cultural heritage"
+  - "history"
+  - "geospatial"
+  - "Wikidata"
+  - "open data"
